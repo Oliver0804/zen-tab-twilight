@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../shared.css" />
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <strong>Tab Twilight</strong>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span>啟用</span>
+      </label>
+    </header>
+
+    <p id="summary" class="muted"></p>
+
+    <section class="card" id="currentCard">
+      <div id="current"></div>
+      <div class="row">
+        <button id="protect"></button>
+        <button id="extend"></button>
+        <button id="whitelistSite">加入白名單</button>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-panel="upcoming" aria-selected="true">即將關閉</button>
+      <button role="tab" data-panel="closed" aria-selected="false">最近關閉</button>
+    </nav>
+
+    <section id="upcoming" class="panel">
+      <ul id="upcomingList" class="list"></ul>
+      <p id="emptyUpcoming" class="muted empty">沒有受管理的分頁</p>
+    </section>
+
+    <section id="closed" class="panel" hidden>
+      <div class="row between">
+        <button id="restoreBatch">還原最後一批</button>
+        <button id="clearHistory" class="link">清除紀錄</button>
+      </div>
+      <ul id="closedList" class="list"></ul>
+      <p id="emptyClosed" class="muted empty">還沒有自動關閉的分頁</p>
+    </section>
+
+    <footer class="row between">
+      <button id="sweepNow">立即掃描</button>
+      <span id="shortcut" class="muted"></span>
+      <button id="openOptions" class="link">設定</button>
+    </footer>
+
+    <script src="../lib/settings.js"></script>
+    <script src="../lib/engine.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

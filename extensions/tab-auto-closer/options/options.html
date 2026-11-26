@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../shared.css" />
+    <style>
+      body {
+        padding: 16px;
+        max-width: 600px;
+      }
+      fieldset {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin: 0 0 12px;
+        padding: 10px 14px;
+        display: grid;
+        gap: 10px;
+      }
+      legend {
+        font-weight: 600;
+        padding: 0 4px;
+      }
+      label {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      input[type="number"] {
+        width: 80px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 100px;
+        resize: vertical;
+        font-family: ui-monospace, Menlo, monospace;
+      }
+      .hint {
+        font-size: 12px;
+      }
+      #status {
+        margin-left: 8px;
+      }
+      #status.error {
+        color: #e5484d;
+      }
+    </style>
+  </head>
+  <body>
+    <form id="form">
+      <fieldset>
+        <legend>處理規則</legend>
+        <label>
+          超過
+          <input type="number" id="discardValue" min="0" required />
+          <select id="discardUnit">
+            <option value="1">分鐘</option>
+            <option value="60">小時</option>
+            <option value="1440">天</option>
+          </select>
+          沒使用就<strong>休眠</strong>（0 = 不休眠）
+        </label>
+        <label>
+          超過
+          <input type="number" id="timeoutValue" min="0" required />
+          <select id="timeoutUnit">
+            <option value="1">分鐘</option>
+            <option value="60">小時</option>
+            <option value="1440">天</option>
+          </select>
+          沒使用就<strong>關閉</strong>（0 = 不關閉）
+        </label>
+        <span class="hint muted">休眠會釋放記憶體但保留分頁，點回去會重新載入。休眠時間需短於關閉時間才會生效。</span>
+        <label>
+          每個視窗至少保留
+          <input type="number" id="minTabsPerWindow" min="0" max="100" required />
+          個分頁
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>分頁列顏色</legend>
+        <label><input type="checkbox" id="tabColors" /> 在 Zen 分頁列顯示閒置顏色</label>
+        <span class="hint muted">依關閉時間的比例：0 ~ ⅓ 綠、⅓ ~ ⅔ 橘、⅔ 以上紅。需要安裝 repo 裡的 <code>userchrome/tab-auto-closer-colors.uc.js</code>（見 README）。popup 清單不需要額外安裝。</span>
+      </fieldset>
+
+      <fieldset>
+        <legend>計時</legend>
+        <label>
+          <input type="checkbox" id="pauseWhenIdle" />
+          電腦閒置、睡眠或瀏覽器關閉時暫停計時
+        </label>
+        <label>
+          超過
+          <input type="number" id="idleMinutes" min="1" max="120" required />
+          分鐘沒操作電腦算閒置
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>提醒</legend>
+        <label>
+          關閉前
+          <input type="number" id="warnMinutes" min="0" max="120" required />
+          分鐘發通知（0 = 不通知）
+        </label>
+        <label>
+          「延長」一次加
+          <input type="number" id="extendMinutes" min="1" required />
+          分鐘
+        </label>
+        <span class="hint muted">點通知可以把通知中的分頁全部延長。macOS 需在「系統設定 → 通知」允許 Zen 發送通知。</span>
+      </fieldset>
+
+      <fieldset>
+        <legend>不處理以下分頁</legend>
+        <label><input type="checkbox" id="excludePinned" /> 釘選分頁（含 Zen Essentials）</label>
+        <label><input type="checkbox" id="excludeAudible" /> 正在播放聲音的分頁</label>
+        <label><input type="checkbox" id="excludeHidden" /> 隱藏分頁（Zen 其他 Workspace 的分頁）</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>網域白名單</legend>
+        <span class="hint muted">每行一個網域，子網域也會套用（github.com 也涵蓋 gist.github.com）</span>
+        <textarea id="whitelist" spellcheck="false" placeholder="mail.google.com&#10;github.com"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>依網域設定關閉時間</legend>
+        <span class="hint muted">每行「網域 時間」，時間單位 m / h / d，<code>never</code> 代表不關閉（仍會休眠）。會覆蓋上面的關閉時間，多條符合時用最具體的網域。</span>
+        <textarea id="domainRules" spellcheck="false" placeholder="youtube.com 30m&#10;notion.so 3d&#10;calendar.google.com never"></textarea>
+      </fieldset>
+
+      <fieldset>
+        <legend>其他</legend>
+        <label>
+          「最近關閉」最多保留
+          <input type="number" id="historyLimit" min="0" max="500" required />
+          筆
+        </label>
+        <span class="hint muted">快捷鍵可在 <code>about:addons</code> → 齒輪 →「管理擴充套件快捷鍵」修改。</span>
+      </fieldset>
+
+      <button type="submit">儲存</button>
+      <span id="status" class="muted"></span>
+    </form>
+
+    <script src="../lib/settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

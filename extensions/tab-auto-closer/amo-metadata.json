@@ -1,0 +1,18 @@
+{
+  "categories": {
+    "firefox": [
+      "tabs"
+    ]
+  },
+  "summary": {
+    "en-US": "Automatically discard and close tabs you haven't used for a while. Idle-aware timers, per-domain rules, warnings before closing, and one-key restore.",
+    "zh-TW": "自動休眠、關閉太久沒使用的分頁。電腦閒置時暫停計時、可依網域設定時間、關閉前通知、一鍵還原。"
+  },
+  "version": {
+    "license": "MIT"
+  },
+  "description": {
+    "en-US": "Tabs you stop using fade out like twilight: green → orange → red → closed.\n\n• Closes (or first discards) tabs after a configurable idle time\n• Timers pause while your computer is idle, asleep, or the browser is closed\n• Per-domain rules, e.g. youtube.com 30m, notion.so 3d\n• Never touches the active tab, pinned tabs, audible tabs, whitelisted sites, or tabs you protect\n• Notification a few minutes before closing — click to extend\n• Countdown list with color bars in the toolbar popup\n• Tab context menu: protect, extend, discard now, whitelist site\n• Restore the last closed batch with a shortcut (Control+Shift+Z on macOS, Alt+Shift+Z elsewhere), keeping back/forward history\n\nNo data leaves your browser.",
+    "zh-TW": "不再使用的分頁會像黃昏一樣漸漸淡出：綠 → 橘 → 紅 → 關閉。\n\n• 超過設定的閒置時間就關閉分頁（可先休眠釋放記憶體）\n• 電腦閒置、睡眠或瀏覽器關閉時暫停計時\n• 可依網域設定時間，例如 youtube.com 30m、notion.so 3d\n• 不會動到使用中、釘選、播放聲音、白名單網站與手動保護的分頁\n• 關閉前幾分鐘發通知，點一下即可延長\n• 工具列 popup 有附顏色進度條的倒數清單\n• 分頁右鍵選單：保護、延長、立即休眠、加入白名單\n• 快捷鍵（macOS 為 Control+Shift+Z，其他系統 Alt+Shift+Z）還原最後一批被關閉的分頁，保留上一頁/下一頁紀錄\n\n所有資料都只存在你的瀏覽器裡。"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Twilight",
+  "version": "0.3.0",
+  "description": "自動休眠、關閉太久沒使用的分頁（適用 Zen / Firefox）",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tab-auto-closer@goodtools.local",
+      "strict_min_version": "115.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "permissions": ["tabs", "alarms", "storage", "sessions", "menus", "notifications", "idle"],
+  "background": {
+    "scripts": ["lib/settings.js", "lib/engine.js", "background.js"]
+  },
+  "action": {
+    "default_title": "Tab Twilight",
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "commands": {
+    "restore-last-batch": {
+      "suggested_key": {
+        "default": "Alt+Shift+Z",
+        "mac": "MacCtrl+Shift+Z"
+      },
+      "description": "還原最後一批自動關閉的分頁"
+    },
+    "toggle-protect": {
+      "description": "保護 / 取消保護目前分頁"
+    }
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": false
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png"
+  }
+}
