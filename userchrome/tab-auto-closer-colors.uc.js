@@ -9,6 +9,10 @@
 // 插件寫入的 key 格式是 "extension:<插件 ID>:<key>"，值是 JSON 字串。
 
 (() => {
+  // 同一個視窗只載入一次（例如 fx-autoconfig 與 Sine 都裝了）
+  if (window.__tacColorsLoaded) return;
+  window.__tacColorsLoaded = true;
+
   const KEY = "extension:tab-auto-closer@goodtools.local:tac-level";
   const POLL_MS = 5000;
 
@@ -29,10 +33,15 @@
     }
   `;
 
+  const sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
+  const sheetURI = Services.io.newURI("data:text/css;charset=utf-8," + encodeURIComponent(CSS));
+
   function injectStyle() {
-    const sss = Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
-    const uri = Services.io.newURI("data:text/css;charset=utf-8," + encodeURIComponent(CSS));
-    if (!sss.sheetRegistered(uri, sss.AUTHOR_SHEET)) sss.loadAndRegisterSheet(uri, sss.AUTHOR_SHEET);
+    if (!sss.sheetRegistered(sheetURI, sss.AUTHOR_SHEET)) sss.loadAndRegisterSheet(sheetURI, sss.AUTHOR_SHEET);
+  }
+
+  function removeStyle() {
+    if (sss.sheetRegistered(sheetURI, sss.AUTHOR_SHEET)) sss.unregisterSheet(sheetURI, sss.AUTHOR_SHEET);
   }
 
   function readLevel(tab) {
@@ -63,16 +72,27 @@
     }
   }
 
+  const EVENTS = ["TabSelect", "TabOpen", "TabAttrModified", "SSTabRestored"];
+  const onTabEvent = () => paint();
+  let timer = null;
+
   function init() {
     injectStyle();
     paint();
-    const container = gBrowser.tabContainer;
-    for (const ev of ["TabSelect", "TabOpen", "TabAttrModified", "SSTabRestored"]) {
-      container.addEventListener(ev, () => paint());
-    }
-    const timer = setInterval(paint, POLL_MS);
+    for (const ev of EVENTS) gBrowser.tabContainer.addEventListener(ev, onTabEvent);
+    timer = setInterval(paint, POLL_MS);
     window.addEventListener("unload", () => clearInterval(timer), { once: true });
   }
+
+  // 在 Sine 裡停用 mod 時呼叫：不用重開瀏覽器就能移除色條
+  function teardown() {
+    clearInterval(timer);
+    for (const ev of EVENTS) gBrowser.tabContainer.removeEventListener(ev, onTabEvent);
+    for (const tab of gBrowser.tabs) tab.removeAttribute("tac-level");
+    removeStyle();
+    delete window.__tacColorsLoaded;
+  }
+  if (typeof window.addUnloadListener === "function") window.addUnloadListener(teardown);
 
   if (gBrowserInit.delayedStartupFinished) {
     init();

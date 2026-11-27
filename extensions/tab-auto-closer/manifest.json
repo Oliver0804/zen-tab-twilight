@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Tab Twilight",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "自動休眠、關閉太久沒使用的分頁（適用 Zen / Firefox）",
   "browser_specific_settings": {
     "gecko": {

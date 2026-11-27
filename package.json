@@ -8,7 +8,9 @@
     "install:userchrome": "scripts/install-userchrome.sh",
     "build": "web-ext build --source-dir extensions/tab-auto-closer --artifacts-dir dist --overwrite-dest --ignore-files amo-metadata.json",
     "sign:unlisted": "set -a && . ./.env && set +a && web-ext sign --source-dir extensions/tab-auto-closer --artifacts-dir dist --channel unlisted --ignore-files amo-metadata.json",
-    "sign:listed": "set -a && . ./.env && set +a && web-ext sign --source-dir extensions/tab-auto-closer --artifacts-dir dist --channel listed --amo-metadata extensions/tab-auto-closer/amo-metadata.json --ignore-files amo-metadata.json"
+    "sign:listed": "set -a && . ./.env && set +a && web-ext sign --source-dir extensions/tab-auto-closer --artifacts-dir dist --channel listed --amo-metadata extensions/tab-auto-closer/amo-metadata.json --ignore-files amo-metadata.json",
+    "store:screenshots": "node store/build.mjs",
+    "store:upload": "set -a && . ./.env && set +a && node store/upload-previews.mjs"
   },
   "devDependencies": {
     "web-ext": "^8.3.0"

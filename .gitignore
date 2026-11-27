@@ -5,3 +5,4 @@ web-ext-artifacts/
 .amo-upload-uuid
 .env
 .env.*
+store/build/

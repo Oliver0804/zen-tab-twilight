@@ -44,7 +44,23 @@ scripts/             安裝工具
 
 ## Zen 介面腳本（分頁列顏色）
 
-插件 API 無法修改分頁列外觀，所以分頁列上色由 `userchrome/tab-auto-closer-colors.uc.js` 負責：插件每分鐘用 `sessions.setTabValue` 把顏色等級寫在分頁上，腳本以 `SessionStore.getCustomTabValue` 讀取並上色。腳本靠 [fx-autoconfig](https://github.com/MrOtherGuy/fx-autoconfig) 載入。
+插件 API 無法修改分頁列外觀，所以分頁列上色由 `userchrome/tab-auto-closer-colors.uc.js` 負責：插件每分鐘用 `sessions.setTabValue` 把顏色等級寫在分頁上，腳本以 `SessionStore.getCustomTabValue` 讀取並上色。插件必須用 manifest 裡固定的 ID 載入，腳本才讀得到資料。
+
+腳本需要一個能執行 JS 的載入器，二選一（不要同時裝，雖然腳本會避免重複執行）：
+
+### 方法一：Sine（建議，裝好後在 Zen 裡點幾下）
+
+1. 安裝 [Sine](https://github.com/CosmoCreeper/Sine/releases/latest)（Zen 的 mod 管理器，照它的說明執行安裝程式，然後重開 Zen）
+2. Zen「設定 → Sine Mods」，打開 Sine 設定裡的 **Enable installing JS from unofficial sources**
+3. 在商店下方的輸入框貼上，按安裝：
+
+   ```
+   Oliver0804/zen-tab-twilight/tree/master/userchrome
+   ```
+
+之後 Sine 會自動更新；在 Sine 裡關掉這個 mod，色條會立即消失，不用重開。
+
+### 方法二：fx-autoconfig（手動）
 
 ```bash
 npm run install:userchrome   # 安裝載入器到 Zen.app，並複製腳本到預設設定檔
@@ -54,7 +70,10 @@ npm run install:userchrome   # 安裝載入器到 Zen.app，並複製腳本到�
 
 - **Zen 更新後**：App 內的 `config.js` 會被覆蓋，色條會消失，重新執行上面的指令即可
 - **移除**：刪掉 `/Applications/Zen.app/Contents/Resources/config.js` 和 `defaults/pref/config-prefs.js`，以及設定檔 `chrome/` 下的 `utils/`、`JS/`
-- 插件必須用 manifest 裡固定的 ID 載入（暫時載入也可以），腳本才讀得到資料
+
+### 發布腳本更新
+
+改完 `userchrome/tab-auto-closer-colors.uc.js` 後，把 `userchrome/theme.json` 的 `updatedAt` 改成現在時間（Sine 用它判斷有沒有新版）再 push。
 
 ## 安裝與開發
 

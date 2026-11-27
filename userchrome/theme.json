@@ -1,0 +1,18 @@
+{
+  "id": "tab-twilight-colors",
+  "name": "Tab Twilight Colors",
+  "description": "Colors Zen's tab sidebar green / orange / red by how close each tab is to being closed by the Tab Twilight add-on.",
+  "author": "Oliver0804",
+  "version": "0.3.1",
+  "updatedAt": "2026-11-27T07:24:28Z",
+  "scripts": {
+    "userchrome/tab-auto-closer-colors.uc.js": {
+      "include": ["chrome://browser/content/browser.xhtml"]
+    }
+  },
+  "supportsUnload": true,
+  "tags": ["tabs", "sidebar"],
+  "fork": ["zen"],
+  "readme": "https://raw.githubusercontent.com/Oliver0804/zen-tab-twilight/master/README.md",
+  "homepage": "https://github.com/Oliver0804/zen-tab-twilight/tree/master/userchrome"
+}
