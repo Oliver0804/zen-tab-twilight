@@ -102,7 +102,7 @@ async function syncLevels(states, settings, ctx) {
 // ---------- 關閉前通知 ----------
 
 async function warnUpcoming(states, settings) {
-  if (!settings.warnMinutes) return;
+  if (!settings.notifyBeforeClose || !settings.warnMinutes) return;
   const warnMs = settings.warnMinutes * 60_000;
   const { [WARNED_KEY]: warned = {} } = await browser.storage.session.get(WARNED_KEY);
 
@@ -286,8 +286,17 @@ browser.runtime.onInstalled.addListener(async () => {
 
 browser.runtime.onStartup.addListener(ensureAlarm);
 
+// 關掉通知時，順便收掉畫面上還沒關閉的通知
+async function clearWarnings() {
+  const { [NOTIFY_KEY]: map = {} } = await browser.storage.session.get(NOTIFY_KEY);
+  await Promise.all(Object.keys(map).map((id) => browser.notifications.clear(id)));
+  await browser.storage.session.set({ [NOTIFY_KEY]: {}, [WARNED_KEY]: {} });
+}
+
 browser.storage.onChanged.addListener((changes, area) => {
-  if (area === "local" && "idleMinutes" in changes) applyIdleInterval();
+  if (area !== "local") return;
+  if ("idleMinutes" in changes) applyIdleInterval();
+  if (changes.notifyBeforeClose?.newValue === false) clearWarnings();
 });
 
 browser.runtime.onMessage.addListener((msg) => {

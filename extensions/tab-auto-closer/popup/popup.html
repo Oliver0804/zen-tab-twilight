@@ -8,10 +8,16 @@
   <body>
     <header>
       <strong>Tab Twilight</strong>
-      <label class="switch">
-        <input type="checkbox" id="enabled" />
-        <span>啟用</span>
-      </label>
+      <div class="switches">
+        <label class="switch" title="關閉分頁前發系統通知">
+          <input type="checkbox" id="notifyBeforeClose" />
+          <span>通知</span>
+        </label>
+        <label class="switch">
+          <input type="checkbox" id="enabled" />
+          <span>啟用</span>
+        </label>
+      </div>
     </header>
 
     <p id="summary" class="muted"></p>

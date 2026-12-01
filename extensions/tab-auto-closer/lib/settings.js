@@ -4,7 +4,8 @@ const DEFAULT_SETTINGS = Object.freeze({
   enabled: true,
   timeoutMinutes: 120, // 關閉門檻；0 = 不關閉
   discardMinutes: 0, // 休眠門檻；0 = 不休眠，需小於關閉門檻才生效
-  warnMinutes: 5, // 關閉前幾分鐘發通知；0 = 不通知
+  notifyBeforeClose: true, // 關閉前發系統通知
+  warnMinutes: 5, // 關閉前幾分鐘發通知
   extendMinutes: 60, // 「延長」一次加多久
   tabColors: true, // 在 Zen 分頁列顯示顏色（需安裝 userchrome 腳本）
   pauseWhenIdle: true, // 電腦閒置、睡眠或瀏覽器關閉時暫停計時
@@ -55,6 +56,7 @@ function sanitizeSettings(raw = {}) {
     enabled: bool(raw.enabled, d.enabled),
     timeoutMinutes: clampInt(raw.timeoutMinutes, 0, MAX_MINUTES, d.timeoutMinutes),
     discardMinutes: clampInt(raw.discardMinutes, 0, MAX_MINUTES, d.discardMinutes),
+    notifyBeforeClose: bool(raw.notifyBeforeClose, d.notifyBeforeClose),
     warnMinutes: clampInt(raw.warnMinutes, 0, 120, d.warnMinutes),
     extendMinutes: clampInt(raw.extendMinutes, 1, MAX_MINUTES, d.extendMinutes),
     tabColors: bool(raw.tabColors, d.tabColors),

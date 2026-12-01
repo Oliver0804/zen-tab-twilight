@@ -38,6 +38,7 @@ async function render() {
   const { tabs, ctx, states } = await evaluateAll(settings);
 
   $("enabled").checked = settings.enabled;
+  $("notifyBeforeClose").checked = settings.notifyBeforeClose;
 
   const managed = states.filter((s) => !s.reason);
   const soon = managed.filter((s) => s.closeIn <= SOON_MS).length;
@@ -154,6 +155,11 @@ document.querySelectorAll(".tabs button").forEach((b) =>
 $("enabled").addEventListener("change", async (e) => {
   await saveSettings({ enabled: e.target.checked });
   await browser.runtime.sendMessage({ type: "tick" });
+  render();
+});
+
+$("notifyBeforeClose").addEventListener("change", async (e) => {
+  await saveSettings({ notifyBeforeClose: e.target.checked });
   render();
 });
 

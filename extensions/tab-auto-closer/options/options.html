@@ -100,9 +100,13 @@
       <fieldset>
         <legend>提醒</legend>
         <label>
+          <input type="checkbox" id="notifyBeforeClose" />
+          關閉前發通知
+        </label>
+        <label>
           關閉前
           <input type="number" id="warnMinutes" min="0" max="120" required />
-          分鐘發通知（0 = 不通知）
+          分鐘通知
         </label>
         <label>
           「延長」一次加

@@ -22,6 +22,11 @@ footer {
   gap: 8px;
 }
 
+.switches {
+  display: flex;
+  gap: 12px;
+}
+
 .switch {
   display: flex;
   gap: 4px;

@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const CHECKBOXES = ["excludePinned", "excludeAudible", "excludeHidden", "pauseWhenIdle", "tabColors"];
+const CHECKBOXES = ["excludePinned", "excludeAudible", "excludeHidden", "pauseWhenIdle", "tabColors", "notifyBeforeClose"];
 const NUMBERS = ["minTabsPerWindow", "historyLimit", "warnMinutes", "extendMinutes", "idleMinutes"];
 
 function splitMinutes(minutes) {
@@ -40,10 +40,17 @@ async function load() {
   NUMBERS.forEach((id) => ($(id).value = s[id]));
   CHECKBOXES.forEach((id) => ($(id).checked = s[id]));
   $("whitelist").value = s.whitelist.join("\n");
+  syncNotifyInput();
   $("domainRules").value = s.domainRules
     .map((r) => `${r.domain} ${formatDurationShort(r.minutes)}`)
     .join("\n");
 }
+
+// 關掉通知時，通知時間欄位一起停用
+function syncNotifyInput() {
+  $("warnMinutes").disabled = !$("notifyBeforeClose").checked;
+}
+$("notifyBeforeClose").addEventListener("change", syncNotifyInput);
 
 function showStatus(text, isError = false) {
   $("status").textContent = text;
